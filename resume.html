@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Resume - Fatima Abid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fira Sans Condensed', sans-serif;
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #000;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Add overlay to improve readability */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(52,183,167,0.3) 100%);
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, h5, h6, .section-title h2, .logo h1, .navmenu a, .hero h1, .resume-title, .about .content h2, .skill, .stats-item span, .testimonial-item h3, .testimonial-item h4, .info-item h3, .services .service-item h3, .project-link, .footer {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            border-bottom: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .container, .container-fluid {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        .d-flex {
+            display: flex !important;
+        }
+
+        .align-items-center {
+            align-items: center !important;
+        }
+
+        .justify-content-between {
+            justify-content: space-between !important;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #34b7a7;
+        }
+
+        .navmenu ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .navmenu li {
+            position: relative;
+            padding: 0 15px;
+        }
+
+        .navmenu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 8px 0;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .navmenu a.active,
+        .navmenu a:hover {
+            color: #34b7a7;
+        }
+
+        .navmenu a.active:after,
+        .navmenu a:hover:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #34b7a7;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            color: #ffffff;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            padding-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #34b7a7;
+        }
+
+        .section-title p {
+            color: #e0e0e0;
+            margin-bottom: 0;
+            font-size: 21px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+
+        .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-md-6, .col-md-12, .col-12 {
+            position: relative;
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-4 {
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+            .col-lg-5 {
+                flex: 0 0 41.666667%;
+                max-width: 41.666667%;
+            }
+            .col-lg-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-lg-7 {
+                flex: 0 0 58.333333%;
+                max-width: 58.333333%;
+            }
+            .col-lg-8 {
+                flex: 0 0 66.666667%;
+                max-width: 66.666667%;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .col-md-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-md-12 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        .gy-4 {
+            margin-top: -1rem;
+            margin-bottom: -1rem;
+        }
+
+        .gy-4 > * {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .resume-title {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #34b7a7;
+            padding-bottom: 10px;
+        }
+
+        .resume-item {
+            padding: 0 0 25px 25px;
+            margin-top: -2px;
+            border-left: 2px solid #34b7a7;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+            padding: 25px;
+            margin-left: 10px;
+        }
+
+        .resume-item h4 {
+            line-height: 22px;
+            font-size: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #34b7a7;
+            margin-bottom: 10px;
+        }
+
+        .resume-item h5 {
+            font-size: 17px;
+            background: rgba(52, 183, 167, 0.2);
+            padding: 8px 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            color: #ffffff;
+            border: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .resume-item ul {
+            padding-left: 20px;
+        }
+
+        .resume-item ul li {
+            padding-bottom: 12px;
+            color: #e0e0e0;
+            position: relative;
+        }
+
+        .resume-item ul li:before {
+            content: "▸";
+            color: #34b7a7;
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .resume-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .resume-item::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50px;
+            left: -10px;
+            top: 25px;
+            background: #000000;
+            border: 3px solid #34b7a7;
+        }
+
+        .pb-0 {
+            padding-bottom: 0 !important;
+        }
+
+        .download-cv {
+            background: linear-gradient(45deg, #34b7a7, #667eea);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(52, 183, 167, 0.3);
+            font-size: 18px;
+            border: 2px solid transparent;
+        }
+
+        .download-cv:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 183, 167, 0.4);
+            background: transparent;
+            border-color: #34b7a7;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .mt-4 {
+            margin-top: 1.5rem !important;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            color: #ffffff;
+            border-top: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .footer a {
+            color: #34b7a7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+        }
+
+        .px-1 {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #34b7a7;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(52, 183, 167, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background: #2a9c8e;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .navmenu ul {
+                display: none;
+                background: rgba(0, 0, 0, 0.9);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+            }
+            .mobile-nav-toggle {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .resume-item {
+                padding: 20px 15px 20px 20px;
+                margin-left: 5px;
+            }
+            .logo-text {
+                font-size: 22px;
+            }
+            .logo-img {
+                height: 40px;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="resume-page">
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop id="bg-video">
+      <source src="v1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="overlay"></div>
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <!-- Replace with your actual logo image -->
+        
+        <h1 class="logo-text">FATIMA<span>.</span></h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resume.html" class="active">Resume</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="resume" class="resume section">
+      <div class="container section-title">
+        <h2>Professional Resume</h2>
+        <p>"Motivated IT Student and Web Developer with a strong foundation in coding, dedicated to building innovative and functional digital solutions."</p>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h3 class="resume-title animate-on-scroll">Professional Summary</h3>
+            <div class="resume-item pb-0 animate-on-scroll">
+              <h4>Fatima Abid</h4>
+              <p><em>"Motivated IT Student specializing in Web Development with 6+ months of experience building technical solutions. Dedicated to transforming complex requirements into intuitive, high-performance interfaces by applying expertise in HTML, CSS, and JavaScript, ensuring robust functionality and measurable delivery."</em></p>
+              <ul>
+                <li>Pakistan</li>
+                <li>+92 309 9274720</li>
+                <li>fatimaabidhussain27@gmail.com</li>
+              </ul>
+            </div>
+
+            <h3 class="resume-title animate-on-scroll">Education</h3>
+            <div class="resume-item animate-on-scroll">
+              <h4>Master of Computer Science</h4>
+              <h5>2024 - 2025</h5>
+              <p><em>University of Advanced Technology, Pakistan</em></p>
+              <p>Second Year Student, pursuing a degree in Commerce / Business Administration.</p>
+              <p>Applied Technical Focus: Building technical proficiency in Web Technologies (HTML, CSS, JavaScript, XML) to enhance digital business capabilities.</p>
+              <p>Cross-Disciplinary Skills: Applying foundational coding skills to create functional digital assets and interfaces that support core business and e-commerce objectives.</p>
+            </div>
+
+            <div class="resume-item animate-on-scroll">
+              <h4>Relevant Experience & Projects</h4>
+              <h5>2025</h5>
+              <p><em></em></p>
+              <ul>
+                <li>Executed the front-end development of a [Type of Project, e.g., mock e-commerce] interface, utilizing HTML, CSS, and JavaScript to build core structure and functionality.</li>
+                <li>Collaborated with peers to translate functional project requirements into structured technical implementation plans.</li>
+                <li>Applied business knowledge from Commerce studies to ensure the solution's functionality and interface logic aligned with specific project objectives.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h3 class="resume-title animate-on-scroll">Professional Experience</h3>
+            <div class="resume-item animate-on-scroll">
+              <h4>Web Developer & IT Undergraduate</h4>
+              <h5>2025 - Present</h5>
+              <p><em>TechSolutions Inc., Pakistan</em></p>
+              <ul>
+                <li>Web Developer (HTML, CSS, JS)</li>
+                <li>IT Student & Aspiring Web Developer | Bridging Commerce Acumen with Technical Implementation</li>
+                <li>Motivated IT Student specializing in Web Development with a strong foundation in coding (HTML, CSS, JavaScript, XML). I bring a valuable cross-disciplinary perspective, blending foundational business acumen from my Commerce studies with technical skills to build functionally robust and user-friendly digital solutions. I am dedicated to transforming complex requirements into responsive, high-quality code that drives tangible results.</li>
+                <li>Mentor junior developers and conduct code reviews to maintain high-quality standards</li>
+                <li>Optimize application performance and improve user engagement by 40% through data-driven design decisions</li>
+              </ul>
+            </div>
+
+            <div class="resume-item animate-on-scroll">
+              <h4>Technical Skills</h4>
+           
+              <p><em>Digital Creations Agency, Pakistan</em></p>
+              <ul>
+                <li>Core Web Languages	HTML, CSS, JavaScript (JS), XML</li>
+                <li>Development Focus	Responsive Design, Cross-Browser Compatibility, Code Implementation, Web Functionality</li>
+                <li>Business Context	E-commerce Logic, Problem Solving, Requirements Analysis</li>
+
+              </ul>
+            </div>
+
+            <div class="resume-item animate-on-scroll">
+              <h4>Junior Web Developer</h4>
+              <h5>2025</h5>
+              <p><em>StartUp Innovations, Pakistan</em></p>
+              <ul>
+                <li>Assisted in the development and maintenance of company websites and web applications using core front-end technologies (HTML, CSS, JavaScript)</li>
+                <li>Participated in agile development sprints and collaborated with team members to execute assigned technical tasks</li>
+                <li>Implemented front-end features using clean code, ensuring visual fidelity to established design standards and robust functionality.</li>
+                <li>Gained foundational experience in modern web technologies and development best practices, emphasizing code quality and responsiveness.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <!-- <button class="download-cv animate-on-scroll">
+            <i class="bi bi-download"></i> Download CV
+          </button> -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Copyright</span> <strong class="px-1">Fatima Abid</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="credits text-center">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | Customized by Fatima Abid
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top"><i class="bi bi-arrow-up"></i></button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile navigation
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navMenu = document.querySelector('.navmenu ul');
+      
+      if (mobileNavToggle) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+          this.classList.toggle('bi-list');
+          this.classList.toggle('bi-x');
+        });
+      }
+
+      // Back to top button
+      const backToTop = document.querySelector('.back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      });
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Download CV button - Word document
+      const downloadBtn = document.querySelector('.download-cv');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', function() {
+          const originalText = this.innerHTML;
+          this.innerHTML = '<i class="bi bi-download"></i> Downloading...';
+          this.disabled = true;
+          
+          setTimeout(() => {
+            // Create a temporary link to download the Word document
+            const link = document.createElement('a');
+            link.href = 'Fatima_Abid_CV.docx'; // Update this path to your actual Word document
+            link.download = 'Fatima_Abid_CV.docx';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            this.innerHTML = '<i class="bi bi-check"></i> Downloaded!';
+            setTimeout(() => {
+              this.innerHTML = originalText;
+              this.disabled = false;
+            }, 2000);
+          }, 2000);
+        });
+      }
+
+      // Scroll animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

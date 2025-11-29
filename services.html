@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Services - Fatima Abid</title>
+  <meta name="description" content="Services offered by Fatima Abid - UI/UX Designer & Web Developer">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fira Sans Condensed', sans-serif;
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #000;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Add overlay to improve readability */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(52,183,167,0.3) 100%);
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, h5, h6, .section-title h2, .logo h1, .navmenu a, .hero h1, .resume-title, .about .content h2, .skill, .stats-item span, .testimonial-item h3, .testimonial-item h4, .info-item h3, .services .service-item h3, .project-link, .footer {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            border-bottom: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .container, .container-fluid {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        .d-flex {
+            display: flex !important;
+        }
+
+        .align-items-center {
+            align-items: center !important;
+        }
+
+        .justify-content-between {
+            justify-content: space-between !important;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #34b7a7;
+        }
+
+        .navmenu ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .navmenu li {
+            position: relative;
+            padding: 0 15px;
+        }
+
+        .navmenu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 8px 0;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .navmenu a.active,
+        .navmenu a:hover {
+            color: #34b7a7;
+        }
+
+        .navmenu a.active:after,
+        .navmenu a:hover:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #34b7a7;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            color: #ffffff;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            padding-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #34b7a7;
+        }
+
+        .section-title p {
+            color: #e0e0e0;
+            margin-bottom: 0;
+            font-size: 21px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+
+        .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-md-6, .col-md-12, .col-12 {
+            position: relative;
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-4 {
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+            .col-lg-5 {
+                flex: 0 0 41.666667%;
+                max-width: 41.666667%;
+            }
+            .col-lg-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-lg-7 {
+                flex: 0 0 58.333333%;
+                max-width: 58.333333%;
+            }
+            .col-lg-8 {
+                flex: 0 0 66.666667%;
+                max-width: 66.666667%;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .col-md-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-md-12 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        .gy-4 {
+            margin-top: -1rem;
+            margin-bottom: -1rem;
+        }
+
+        .gy-4 > * {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-get-started {
+            background: transparent;
+            border: 2px solid #34b7a7;
+            color: #34b7a7;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-get-started:hover {
+            background: #34b7a7;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 183, 167, 0.3);
+        }
+
+        .services .service-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .services .service-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .services .service-item .icon {
+            margin: 0 auto 20px;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: ease-in-out 0.3s;
+            border-radius: 50%;
+        }
+
+        .services .service-item .icon i {
+            font-size: 36px;
+        }
+
+        .services .service-item h3 {
+            font-weight: 700;
+            margin: 10px 0 15px 0;
+            font-size: 22px;
+            color: #ffffff;
+        }
+
+        .services .service-item p {
+            line-height: 24px;
+            font-size: 18px;
+            margin-bottom: 0;
+            color: #e0e0e0;
+        }
+
+        /* Service Item Colors */
+        .item-cyan .icon { background: rgba(209, 236, 241, 0.2); }
+        .item-cyan .icon i { color: #0dcaf0; }
+        .item-orange .icon { background: rgba(255, 229, 208, 0.2); }
+        .item-orange .icon i { color: #fd7e14; }
+        .item-teal .icon { background: rgba(209, 242, 235, 0.2); }
+        .item-teal .icon i { color: #20c997; }
+        .item-red .icon { background: rgba(248, 215, 218, 0.2); }
+        .item-red .icon i { color: #dc3545; }
+        .item-indigo .icon { background: rgba(224, 214, 247, 0.2); }
+        .item-indigo .icon i { color: #6610f2; }
+        .item-pink .icon { background: rgba(247, 214, 230, 0.2); }
+        .item-pink .icon i { color: #e83e8c; }
+
+        .service-btn {
+            background: #34b7a7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .service-btn:hover {
+            background: #2a9c8e;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            color: #ffffff;
+            border-top: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .footer a {
+            color: #34b7a7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+        }
+
+        .px-1 {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #34b7a7;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(52, 183, 167, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background: #2a9c8e;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes progressFill {
+            from {
+                width: 0%;
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navmenu ul {
+                display: none;
+                background: rgba(0, 0, 0, 0.9);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+            }
+            .mobile-nav-toggle {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.3rem;
+            }
+            .logo-text {
+                font-size: 22px;
+            }
+            .logo-img {
+                height: 40px;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="services-page">
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop id="bg-video">
+      <source src="v1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="overlay"></div>
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <h1 class="logo-text">FATIMA<span>.</span></h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="services.html" class="active">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="services" class="services section">
+      <div class="container section-title">
+        <h2>Services</h2>
+        <p>Professional design and development services to bring your digital vision to life</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item item-cyan position-relative animate-on-scroll">
+              <div class="icon">
+                <i class="bi bi-activity"></i>
+              </div>
+              <h3>Web Design</h3>
+              <p>Professional website design services including responsive layouts, user experience optimization, and modern design trends.</p>
+              <!-- <button class="service-btn">Learn More</button> -->
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item item-orange position-relative animate-on-scroll">
+              <div class="icon">
+                <i class="bi bi-broadcast"></i>
+              </div>
+              <h3>Branding</h3>
+              <p>Complete branding solutions including logo design, brand identity, and marketing materials to establish your business presence.</p>
+              <!-- <button class="service-btn">Learn More</button> -->
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item item-teal position-relative animate-on-scroll">
+              <div class="icon">
+                <i class="bi bi-easel"></i>
+              </div>
+              <h3>Illustration</h3>
+              <p>Custom illustrations for websites, publications, and marketing materials with unique artistic style and creative concepts.</p>
+              <!-- <button class="service-btn">Learn More</button> -->
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item item-red position-relative animate-on-scroll">
+              <div class="icon">
+                <i class="bi bi-bounding-box-circles"></i>
+              </div>
+              <h3>Web Functionality</h3>
+              <p>Technical Development focused on ensuring responsive design, cross-browser compatibility, and robust user interaction logic, leading to reliable and user-friendly digital products..</p>
+              <!-- <button class="service-btn">Learn More</button> -->
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item item-indigo position-relative animate-on-scroll">
+              <div class="icon">
+                <i class="bi bi-calendar4-week"></i>
+              </div>
+              <h3>Consulting</h3>
+              <p>Expert consulting services for design strategy, digital transformation, and creative direction for your projects.</p>
+              <!-- <button class="service-btn">Learn More</button> -->
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item item-pink position-relative animate-on-scroll">
+              <div class="icon">
+                <i class="bi bi-chat-square-text"></i>
+              </div>
+              <h3>Content Creation</h3>
+              <p>Creative content development including graphics, visual storytelling, and engaging multimedia for your brand.</p>
+              <!-- <button class="service-btn">Learn More</button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Copyright</span> <strong class="px-1">Fatima Abid</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="credits text-center">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | Customized by Fatima Abid
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top"><i class="bi bi-arrow-up"></i></button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile navigation
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navMenu = document.querySelector('.navmenu ul');
+      
+      if (mobileNavToggle) {
+        mobileNavToggle.addEventListener('click', function() {
+          navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+          this.classList.toggle('bi-list');
+          this.classList.toggle('bi-x');
+        });
+      }
+
+      // Back to top button
+      const backToTop = document.querySelector('.back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      });
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Service buttons
+      const serviceBtns = document.querySelectorAll('.service-btn');
+      serviceBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const serviceTitle = this.parentElement.querySelector('h3').textContent;
+          alert(`You clicked on ${serviceTitle}. This would typically open a modal or navigate to a detailed service page.`);
+        });
+      });
+
+      // Scroll animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

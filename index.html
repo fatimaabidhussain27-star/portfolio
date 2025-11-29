@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatima Abid - UI/UX Designer & Web Developer</title>
+    <meta name="description" content="my portfolio">
+    <!-- Meta Keywords -->
+  <meta name="keywords" content="portfolio adobe portfolio,freelance portfolio,my portfolio,graphic design portfolio,portfolio examples,graphic portfolio,graphic artist portfolio,modeling portfolio,digital portfolio,portfolio digital,portfolio website examples,web portfolio examples,portfolio site examples,ux portfolio,ux design portfolio,google portfolio,graphic design portfolio examples,design portfolio website,art portfolio examples,web design portfolio,my portfolio adobe,art portfolio website,marketing portfolio examples,portfolio design,marketing portfolio,personal website examples,canva portfolio,modeling portfolio examples,graphic design portfolio websites,squarespace portfolio,journo portfolio,wix portfolio,adobe portfolio website,student portfolio,writer portfolio,visual designer portfolio,personal portfolio website,google sites portfolio,web developer portfolio,digital portfolio examples,ui ux portfolio,ui ux designer portfolio,ui ux design portfolio,student portfolio examples,developer portfolio website,company portfolio,portfolio ui ux,design portfolio examples,copywriter portfolio,web developer portfolio website,illustration portfolio,web dev portfolio,animation portfolio,web designer portfolio website,creative portfolio,product design portfolio,writing portfolio examples,fashion portfolio,notion portfolio,crevado,building a portfolio,pdf portfolio examples,adobe portfolio examples,online portfolio website,online portfolio examples,instructional design portfolio,creative portfolio examples,creative director portfolio,fashion portfolio examples,video editing portfolio,online portfolio sites,model portfolio website,web developer portfolio examples,artist portfolio examples,best graphic design portfolio,ux research portfolio,product management portfolio,e portfolio google sites,programmer portfolio website,adobe portfolio tutorial,front end developer portfolio,web design portfolio examples,digital marketing portfolio examples,developer portfolio,business portfolio examples,personal portfolio website examples,portfolio pages,a portfolio,react portfolio website,my adobe portfolio,dev portfolio,professional portfolio website,linkedin portfolio,journalism portfolio,music portfolio,fashion design portfolio examples,ux writer portfolio,figma portfolio,adobe portfolio edit,google sites portfolio examples,edit adobe portfolio,portfolio com,personal portfolio examples,advertising portfolio,tech portfolio,react portfolio,wix portfolio examples,carrd portfolio,3d portfolio website,programmer portfolio,physical portfolio,next js portfolio,ui portfolio,ui design portfolio,ux researcher portfolio,best portfolio websites for web developers,graphic design portfolio examples pdf,instructional designer portfolio,best web developer portfolios,cv portfolio,awwwards portfolio,best developer portfolio websites,motion graphics portfolio,seo portfolio,visual portfolio,best portfolio examples,front end portfolio,github portfolio website,portfolio design for students,portfolio website github,animation portfolio examples,adobe portfolio pricing,3d portfolio,portfolio platform,ux research portfolio examples,product design portfolio examples,virtual assistant portfolio,wordpress developer portfolio,simple portfolio,minimalist portfolio website,canva portfolio examples,portfolio for graphic designer pdf,coding portfolio examples,squarespace portfolio examples,ui designer portfolio,carbonmade portfolio,,wordpress portfolio examples,content portfolio,adobe portfolio free,portfolio account,research portfolio examples,brand portfolio examples,digital design portfolio,motion design portfolio,full stack developer portfolio,portfolio html,web dev portfolio examples,good portfolio,developer portfolio examples,design portfolio pdf,minimalist portfolio,,websites like behance,github io portfolio,shopify portfolio,personal profile website,student portfolio website examples,digital artist portfolio,ux design portfolio pdf,company portfolio examples,design portfolio examples pdf,ux portfolio pdf,your portfolio,portfolio word,content writer portfolio,portfolio website examples for web developer,responsive portfolio website,front end developer portfolio examples,simple portfolio design,portfolio gallery,portfolio profile,wp portfolio,webflow portfolio examples,portfolio behance,freelance graphic designer portfolio,beginner ux portfolio examples,elementor portfolio,portfolio figma,divi portfolio,my portfolio design,portfolio notion,bootstrap portfolio,learning portfolio examples,divi filterable portfolio,portfolio price,webdesign portfolio,sites google com portfolio,ui ux designer portfolio pdf,self portfolio,copywriting portfolio examples pdf,junior front end developer portfolio examples,avadaportfolio,js portfolio,react portfolio github,traditional portfolio,wixsite portfolio,full stack web developer portfolio,digital marketing portfolio examples pdf,sites google com new portfolio,portfolio for content writer,site google com portfolio,portfolio artista,e portfolio design,portfolio elementor,portfolio moda,simple portfolio design for students,portfolio codepen,portofolio programmer,science portfolio design
+">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fira Sans Condensed', sans-serif;
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #000;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Add overlay to improve readability */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(52,183,167,0.3) 100%);
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, h5, h6, .section-title h2, .logo h1, .navmenu a, .hero h1, .resume-title, .about .content h2, .skill, .stats-item span, .testimonial-item h3, .testimonial-item h4, .info-item h3, .services .service-item h3, .project-link, .footer {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            border-bottom: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .container, .container-fluid {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        .d-flex {
+            display: flex !important;
+        }
+
+        .align-items-center {
+            align-items: center !important;
+        }
+
+        .justify-content-between {
+            justify-content: space-between !important;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #34b7a7;
+        }
+
+        .navmenu ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .navmenu li {
+            position: relative;
+            padding: 0 15px;
+        }
+
+        .navmenu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 8px 0;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .navmenu a.active,
+        .navmenu a:hover {
+            color: #34b7a7;
+        }
+
+        .navmenu a.active:after,
+        .navmenu a:hover:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #34b7a7;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            color: #ffffff;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-get-started {
+            background: transparent;
+            border: 2px solid #34b7a7;
+            color: #34b7a7;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-get-started:hover {
+            background: #34b7a7;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 183, 167, 0.3);
+        }
+
+        /* Social Icons Section */
+        .social-icons-section {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #34b7a7;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #34b7a7;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(52, 183, 167, 0.4);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            color: #ffffff;
+            border-top: 1px solid rgba(52, 183, 167, 0.3);
+        }
+
+        .footer a {
+            color: #34b7a7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+        }
+
+        .px-1 {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #34b7a7;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(52, 183, 167, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background: #2a9c8e;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navmenu ul {
+                display: none;
+                background: rgba(0, 0, 0, 0.9);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+            }
+            .mobile-nav-toggle {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.3rem;
+            }
+            .logo-text {
+                font-size: 22px;
+            }
+            .social-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.7rem;
+            }
+            .social-icons {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="index-page">
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop id="bg-video">
+            <source src="v1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="overlay"></div>
+
+    <header id="header" class="header d-flex align-items-center sticky-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+            <a href="index.html" class="logo d-flex align-items-center me-auto">
+                <h1 class="logo-text">FATIMA<span>.</span></h1>
+            </a>
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="hero" class="hero section">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h1>FATIMA ABID</h1>
+                        <p>IT Student & Web Developer focused on technical excellence and delivering measurable results through functional code.</p>
+                        <a href="about.html" class="btn-get-started">Explore My Work</a>
+                        
+                        <!-- Social Icons - No Border, No Text -->
+                        <div class="social-icons-section">
+                            <div class="social-icons">
+                                <a href="https://github.com/fatimaabidhussain27-star" class="social-icon" target="_blank" title="GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/in/fatima-hussain-99a97339a/" class="social-icon" target="_blank" title="LinkedIn">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="https://x.com/fatima95_97" class="social-icon" target="_blank" title="Twitter">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="copyright text-center">
+                <p>© <span>Copyright</span> <strong class="px-1">Fatima Abid</strong> <span>All Rights Reserved</span></p>
+            </div>
+            <div class="credits text-center">
+                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | Customized by Fatima Abid
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top"><i class="bi bi-arrow-up"></i></button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile navigation
+            const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+            const navMenu = document.querySelector('.navmenu ul');
+            
+            if (mobileNavToggle) {
+                mobileNavToggle.addEventListener('click', function() {
+                    navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+                    this.classList.toggle('bi-list');
+                    this.classList.toggle('bi-x');
+                });
+            }
+
+            // Back to top button
+            const backToTop = document.querySelector('.back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
